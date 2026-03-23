@@ -1,6 +1,7 @@
 from datetime import date
 from .models import DailyMetrics
 from .parsers import parse_mfp_logs, parse_apple_watch_logs
+import time
 
 class AggregatorEngine:
     def __init__(self, mfp_dir: str, watch_dir: str):
@@ -8,6 +9,10 @@ class AggregatorEngine:
         self.watch_dir = watch_dir
 
         self.file_read_count = 0
+        self._source_last_updated = time.time()
+
+    def simulate_file_change(self):
+        self._source_last_updated = time.time()
 
     # calculates net deficit for a specific date
     def get_daily_metrics(self, target_date: date) -> DailyMetrics:
